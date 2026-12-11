@@ -1,0 +1,1812 @@
+{
+  "labels": [
+    { "name": "type:epic", "color": "6f42c1", "description": "Epic / nhóm công việc lớn" },
+    { "name": "type:task", "color": "1d76db", "description": "Công việc triển khai" },
+    { "name": "type:bug", "color": "d73a4a", "description": "Lỗi cần sửa" },
+    { "name": "type:test", "color": "0e8a16", "description": "Kiểm thử" },
+    { "name": "type:docs", "color": "5319e7", "description": "Tài liệu" },
+    { "name": "type:infra", "color": "fbca04", "description": "Hạ tầng / CI / Docker" },
+    { "name": "area:foundation", "color": "c5def5", "description": "Khung dự án, config, common" },
+    { "name": "area:security", "color": "b60205", "description": "Bảo mật, secret, quyền" },
+    { "name": "area:extract", "color": "bfd4f2", "description": "Tầng extract / crawler" },
+    { "name": "area:transform", "color": "bfdadc", "description": "Tầng transform" },
+    { "name": "area:load", "color": "d4c5f9", "description": "Tầng load" },
+    { "name": "area:postgres", "color": "336791", "description": "PostgreSQL nguồn" },
+    { "name": "area:lake", "color": "006b75", "description": "Data Lake / Parquet / HDFS" },
+    { "name": "area:warehouse", "color": "f9d0c4", "description": "DuckDB warehouse" },
+    { "name": "area:api", "color": "5319e7", "description": "Flask API" },
+    { "name": "area:orchestration", "color": "fef2c0", "description": "Airflow DAG / backfill" },
+    { "name": "area:quality", "color": "0e8a16", "description": "Data quality / test" },
+    { "name": "area:ci", "color": "ededed", "description": "CI/CD / pre-commit" },
+    { "name": "area:infra", "color": "d4c5f9", "description": "Hạ tầng: Docker, compose, hạ tầng chạy" },
+    { "name": "area:docs", "color": "d4c5f9", "description": "Tài liệu / README / runbook" },
+    { "name": "priority:P0", "color": "b60205", "description": "Chặn tiến độ, phải làm trước" },
+    { "name": "priority:P1", "color": "d93f0b", "description": "Cao" },
+    { "name": "priority:P2", "color": "fbca04", "description": "Trung bình" },
+    { "name": "priority:P3", "color": "0e8a16", "description": "Thấp / tùy chọn" },
+    { "name": "size:S", "color": "c2e0c6", "description": "<= 0.5 ngày" },
+    { "name": "size:M", "color": "bfd4f2", "description": "1-2 ngày" },
+    { "name": "size:L", "color": "f9d0c4", "description": "3-5 ngày" },
+    { "name": "size:XL", "color": "e99695", "description": "> 5 ngày / epic" },
+    { "name": "phase:M0", "color": "ededed", "description": "An toàn & đóng băng legacy" },
+    { "name": "phase:M1", "color": "ededed", "description": "Nền tảng" },
+    { "name": "phase:M2", "color": "ededed", "description": "ETL PostgreSQL" },
+    { "name": "phase:M3", "color": "ededed", "description": "Data Lake & crawlers" },
+    { "name": "phase:M4", "color": "ededed", "description": "DuckDB Warehouse" },
+    { "name": "phase:M5", "color": "ededed", "description": "API" },
+    { "name": "phase:M6", "color": "ededed", "description": "Orchestration & backfill" },
+    { "name": "phase:M7", "color": "ededed", "description": "Chất lượng & CI" },
+    { "name": "phase:M8", "color": "ededed", "description": "Tài liệu & đóng gói" },
+    { "name": "phase:M9", "color": "ededed", "description": "Cutover, parity, decommission" }
+  ],
+  "milestones": [
+    { "title": "M0", "description": "An toàn & đóng băng legacy" },
+    { "title": "M1", "description": "Khung nền tảng: config, logging, HTTP client, test" },
+    { "title": "M2", "description": "ETL PostgreSQL: schema, extract, transform, upsert, idempotency" },
+    { "title": "M3", "description": "Data Lake & crawlers: news, OHLC, Parquet, local/HDFS adapter" },
+    { "title": "M4", "description": "DuckDB Warehouse: DDL, dim/fact loaders, quality, idempotency" },
+    { "title": "M5", "description": "Flask API: 7 endpoint cũ, pagination, health, contract test" },
+    { "title": "M6", "description": "Orchestration: DAG, dependency, backfill, Docker Compose" },
+    { "title": "M7", "description": "Chất lượng: test coverage, quality rules, CI, e2e" },
+    { "title": "M8", "description": "Tài liệu, notebook, Dockerfile, đóng gói" },
+    { "title": "M9", "description": "Cutover, parity với legacy, backfill lịch sử, decommission" }
+  ],
+  "issues": [
+    {
+      "id": "EPIC-M0",
+      "title": "Epic M0 - An toàn & đóng băng legacy",
+      "type": "epic",
+      "area": "security",
+      "priority": "P0",
+      "size": "XL",
+      "estimate_days": 1,
+      "milestone": "M0",
+      "epic": null,
+      "dependencies": [],
+      "description": "Bảo vệ dữ liệu và bản gốc trước khi tái tạo: rotate toàn bộ secret đã lộ, đóng băng etl-app làm legacy, dọn repo và backup DB/DW.",
+      "acceptance": [
+        "Toàn bộ API key/mật khẩu cũ đã bị thu hồi hoặc rotate",
+        "etl-app được đánh dấu legacy chỉ đọc và có backup",
+        "Repo không còn __pycache__, *.pyc, *.duckdb, data lớn trong git",
+        "Có checklist an toàn và biên bản backup"
+      ]
+    },
+    {
+      "id": "EPIC-M1",
+      "title": "Epic M1 - Khung nền tảng",
+      "type": "epic",
+      "area": "foundation",
+      "priority": "P0",
+      "size": "XL",
+      "estimate_days": 3,
+      "milestone": "M1",
+      "epic": null,
+      "dependencies": ["EPIC-M0"],
+      "description": "Dựng khung dự án sạch: dependency, config 12-factor, logging, HTTP client retry, common DB/IO, test nền tảng.",
+      "acceptance": [
+        "make setup && make test chạy xanh trên máy sạch",
+        "Không còn secret hay đường dẫn tuyệt đối trong mã",
+        "Log không in secret; thiếu env bắt buộc báo lỗi rõ",
+        "Có pre-commit và README khung"
+      ]
+    },
+    {
+      "id": "EPIC-M2",
+      "title": "Epic M2 - ETL PostgreSQL",
+      "type": "epic",
+      "area": "postgres",
+      "priority": "P0",
+      "size": "XL",
+      "estimate_days": 7,
+      "milestone": "M2",
+      "epic": null,
+      "dependencies": ["EPIC-M1"],
+      "description": "Tuyến SEC-API + Alpha Vantage markets → PostgreSQL datasource, giữ nghiệp vụ gốc và bổ sung idempotency, retry, test tích hợp.",
+      "acceptance": [
+        "ETL chạy 2 lần liên tiếp không đổi số dòng",
+        "5 bảng PostgreSQL và ràng buộc khớp ma trận kiểm kê",
+        "Lỗi API tạm thời được retry; lỗi vĩnh viễn fail rõ và rollback",
+        "Có fixture và unit/integration test"
+      ]
+    },
+    {
+      "id": "EPIC-M3",
+      "title": "Epic M3 - Data Lake & crawlers",
+      "type": "epic",
+      "area": "lake",
+      "priority": "P0",
+      "size": "XL",
+      "estimate_days": 6,
+      "milestone": "M3",
+      "epic": null,
+      "dependencies": ["EPIC-M1"],
+      "description": "Crawl news/OHLC, transform sang Parquet schema rõ ràng, lưu raw rồi curated, hỗ trợ LocalFS mặc định và adapter HDFS.",
+      "acceptance": [
+        "News và OHLC nạp đủ, dedupe theo url/khóa tự nhiên",
+        "Parquet schema đúng hợp đồng, contract test pass",
+        "Ghi atomic, không để file dở dang trong lake",
+        "Đổi LAKE_BACKEND=hdfs không cần sửa pipeline"
+      ]
+    },
+    {
+      "id": "EPIC-M4",
+      "title": "Epic M4 - DuckDB Warehouse",
+      "type": "epic",
+      "area": "warehouse",
+      "priority": "P0",
+      "size": "XL",
+      "estimate_days": 7,
+      "milestone": "M4",
+      "epic": null,
+      "dependencies": ["EPIC-M2", "EPIC-M3"],
+      "description": "Tạo star schema DuckDB đã sửa lỗi DDL/type/khóa, nạp dim/fact idempotent, join news theo url, có data quality checks.",
+      "acceptance": [
+        "7 bảng DuckDB tạo thành công, DDL hợp lệ",
+        "dim_companies không trùng ticket; fact unique theo khóa tự nhiên",
+        "Chạy lại cùng ngày không nhân đôi dữ liệu",
+        "Rowcount DuckDB khớp curated Parquet sau dedupe"
+      ]
+    },
+    {
+      "id": "EPIC-M5",
+      "title": "Epic M5 - Flask API",
+      "type": "epic",
+      "area": "api",
+      "priority": "P1",
+      "size": "XL",
+      "estimate_days": 4,
+      "milestone": "M5",
+      "epic": null,
+      "dependencies": ["EPIC-M4"],
+      "description": "App factory, repository DuckDB read-only, giữ 7 endpoint cũ cho Power BI, thêm pagination, health, error chuẩn và auth tùy chọn.",
+      "acceptance": [
+        "7 endpoint giữ path và JSON key cốt lõi",
+        "Input xấu trả 4xx, không 500, không lộ stack trace",
+        "Có /health và pagination limit/offset",
+        "Contract test và security check pass"
+      ]
+    },
+    {
+      "id": "EPIC-M6",
+      "title": "Epic M6 - Orchestration & backfill",
+      "type": "epic",
+      "area": "orchestration",
+      "priority": "P1",
+      "size": "XL",
+      "estimate_days": 4,
+      "milestone": "M6",
+      "epic": null,
+      "dependencies": ["EPIC-M2", "EPIC-M3", "EPIC-M4"],
+      "description": "DAG ETL và ELT không side-effect, phụ thuộc rõ, tham số ngày để backfill, Docker Compose đầy đủ.",
+      "acceptance": [
+        "DagBag import sạch, không gọi API/DB khi parse",
+        "ELT chờ ETL đúng thứ tự hoặc qua parent DAG",
+        "Backfill 11/06-01/07/2024 tái lập đủ dữ liệu",
+        "docker compose up chạy postgres + api"
+      ]
+    },
+    {
+      "id": "EPIC-M7",
+      "title": "Epic M7 - Chất lượng & CI",
+      "type": "epic",
+      "area": "quality",
+      "priority": "P1",
+      "size": "XL",
+      "estimate_days": 5,
+      "milestone": "M7",
+      "epic": null,
+      "dependencies": ["EPIC-M2", "EPIC-M3", "EPIC-M4", "EPIC-M5", "EPIC-M6"],
+      "description": "Hoàn thiện kim tự tháp test, quality rule engine, GitHub Actions, pre-commit, e2e fixtures.",
+      "acceptance": [
+        "Coverage phần lõi >= 70%",
+        "CI xanh: lint, format, type, test, secret scan",
+        "E2E fixtures chạy Postgres → Parquet → DuckDB → API",
+        "Quality report ghi manifest đầy đủ"
+      ]
+    },
+    {
+      "id": "EPIC-M8",
+      "title": "Epic M8 - Tài liệu & đóng gói",
+      "type": "epic",
+      "area": "docs",
+      "priority": "P2",
+      "size": "XL",
+      "estimate_days": 4,
+      "milestone": "M8",
+      "epic": null,
+      "dependencies": ["EPIC-M7"],
+      "description": "README kỹ thuật, data dictionary, runbook, cập nhật notebook, Dockerfile và hướng dẫn vận hành.",
+      "acceptance": [
+        "Người mới dựng lại từ README dưới 15 phút",
+        "Data dictionary đủ 12 bảng",
+        "Runbook có chạy lại, backfill, lỗi thường gặp",
+        "Notebook chạy bằng config, không hardcode path"
+      ]
+    },
+    {
+      "id": "EPIC-M9",
+      "title": "Epic M9 - Cutover, parity & decommission",
+      "type": "epic",
+      "area": "quality",
+      "priority": "P2",
+      "size": "XL",
+      "estimate_days": 5,
+      "milestone": "M9",
+      "epic": null,
+      "dependencies": ["EPIC-M8"],
+      "description": "So sánh parity với legacy, chạy song song, backfill lịch sử, chuyển Power BI, tắt DAG cũ và lưu trữ.",
+      "acceptance": [
+        "Parity report không còn mục thiếu không lý do",
+        "API mới phục vụ đủ 7 endpoint cho Power BI",
+        "Backfill lịch sử đủ 21 ngày mẫu",
+        "Legacy được archive và có hướng dẫn rollback"
+      ]
+    },
+    {
+      "id": "M0-01",
+      "title": "Rotate toàn bộ API key và mật khẩu đã lộ",
+      "type": "task",
+      "area": "security",
+      "priority": "P0",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M0",
+      "epic": "EPIC-M0",
+      "dependencies": [],
+      "description": "Thu hồi/rotate SEC-API token, Alpha Vantage key, Polygon key, mật khẩu PostgreSQL trong toàn bộ source cũ; ghi biên bản.",
+      "acceptance": [
+        "Tất cả key cũ bị vô hiệu hoặc rotate",
+        "Biên bản rotate lưu trong docs/security.md",
+        "Không còn key hoạt động trong git history mới"
+      ]
+    },
+    {
+      "id": "M0-02",
+      "title": "Đóng băng etl-app làm legacy",
+      "type": "task",
+      "area": "foundation",
+      "priority": "P0",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M0",
+      "epic": "EPIC-M0",
+      "dependencies": [],
+      "description": "Chuyển hoặc tag etl-app thành legacy chỉ đọc, ghi README legacy, không sửa mã gốc trong suốt quá trình tái tạo.",
+      "acceptance": [
+        "legacy/README.md mô tả trạng thái và lý do đóng băng",
+        "Không có commit sửa etl-app sau thời điểm đóng băng",
+        "Có tag hoặc nhánh lưu bản gốc"
+      ]
+    },
+    {
+      "id": "M0-03",
+      "title": "Dọn repo: .gitignore, bỏ pycache/duckdb/data lớn",
+      "type": "task",
+      "area": "foundation",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M0",
+      "epic": "EPIC-M0",
+      "dependencies": ["M0-02"],
+      "description": "Thêm .gitignore cho __pycache__, *.pyc, *.duckdb, .env, data/; chuyển subset dữ liệu mẫu sang tests/fixtures.",
+      "acceptance": [
+        "git status không còn file sinh tự động",
+        "Repo mới không chứa datawarehouse.duckdb hay 270MB data",
+        "Có hướng dẫn tải/khôi phục dữ liệu mẫu"
+      ]
+    },
+    {
+      "id": "M0-04",
+      "title": "Backup PostgreSQL và DuckDB trước khi tái tạo",
+      "type": "task",
+      "area": "infra",
+      "priority": "P0",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M0",
+      "epic": "EPIC-M0",
+      "dependencies": [],
+      "description": "Dump datasource (nếu có) và copy datawarehouse.duckdb vào backups/ có timestamp; ghi lệnh khôi phục.",
+      "acceptance": [
+        "Có file dump/copy kèm checksum",
+        "README backup ghi rõ lệnh restore",
+        "Backup không commit lên git"
+      ]
+    },
+    {
+      "id": "M0-05",
+      "title": "Tạo labels, milestones và Project board trên GitHub",
+      "type": "task",
+      "area": "ci",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M0",
+      "epic": "EPIC-M0",
+      "dependencies": [],
+      "description": "Chạy script import label/milestone và tạo Project board với các cột Backlog, Ready, In Progress, Review, Done.",
+      "acceptance": [
+        "Đủ label type/area/priority/size/phase",
+        "Đủ milestone M0-M9",
+        "Project board có 5 cột và automation cơ bản"
+      ]
+    },
+    {
+      "id": "M1-01",
+      "title": "Tạo pyproject.toml, dependency và lockfile",
+      "type": "task",
+      "area": "foundation",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M1",
+      "epic": "EPIC-M1",
+      "dependencies": ["M0-03"],
+      "description": "Khai báo Python 3.11, ruff, black, mypy, pytest, pydantic-settings, psycopg, duckdb, pyarrow, pandas, flask, requests, tenacity; tạo lockfile.",
+      "acceptance": [
+        "pip install -e . thành công trên venv sạch",
+        "Có pin version và lockfile",
+        "make setup chạy được"
+      ]
+    },
+    {
+      "id": "M1-02",
+      "title": "Config 12-factor: settings.py, pipeline.yaml, .env.example",
+      "type": "task",
+      "area": "foundation",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M1",
+      "epic": "EPIC-M1",
+      "dependencies": ["M1-01"],
+      "description": "Đọc toàn bộ secret/path/ngưỡng từ env; pipeline.yaml mô tả source, target, schedule, lake backend; không hardcode.",
+      "acceptance": [
+        "Thiếu biến bắt buộc báo lỗi rõ ràng",
+        "Không còn /home/anhcu hay token trong mã",
+        ".env.example đủ biến và không chứa secret thật"
+      ]
+    },
+    {
+      "id": "M1-03",
+      "title": "Logging JSON có run_id và che secret",
+      "type": "task",
+      "area": "foundation",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M1",
+      "epic": "EPIC-M1",
+      "dependencies": ["M1-02"],
+      "description": "Cấu hình logging JSON với pipeline, stage, run_id, rows_in/out, duration_ms; filter che token/password.",
+      "acceptance": [
+        "Log có cấu trúc JSON",
+        "Token/password không xuất hiện trong log",
+        "Có test cho filter che secret"
+      ]
+    },
+    {
+      "id": "M1-04",
+      "title": "HTTP client dùng chung: timeout, retry, backoff, rate-limit",
+      "type": "task",
+      "area": "foundation",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M1",
+      "epic": "EPIC-M1",
+      "dependencies": ["M1-02"],
+      "description": "Bọc requests với timeout, retry/backoff cho 429/5xx, validate JSON và raise lỗi rõ; dùng tenacity hoặc tự viết.",
+      "acceptance": [
+        "Retry đúng số lần với mock 429/500/timeout",
+        "Không retry lỗi 4xx vĩnh viễn",
+        "Test không gọi mạng thật"
+      ]
+    },
+    {
+      "id": "M1-05",
+      "title": "Common DB, IO atomic, date utils",
+      "type": "task",
+      "area": "foundation",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M1",
+      "epic": "EPIC-M1",
+      "dependencies": ["M1-02"],
+      "description": "Tạo common/db.py (psycopg/duckdb), common/io.py (ghi tmp rồi rename, Parquet schema), common/dates.py (UTC, run_date).",
+      "acceptance": [
+        "Ghi file atomic, không để file dở",
+        "Hàm date xử lý timezone UTC",
+        "Unit test cho io/dates"
+      ]
+    },
+    {
+      "id": "M1-06",
+      "title": "Makefile, pre-commit và README khung",
+      "type": "task",
+      "area": "ci",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M1",
+      "epic": "EPIC-M1",
+      "dependencies": ["M1-01"],
+      "description": "Makefile với setup, test, lint, format; pre-commit ruff/black/secret scan; README khung hướng dẫn cài đặt.",
+      "acceptance": [
+        "make lint và make test chạy",
+        "pre-commit install chạy được",
+        "README đủ bước setup cơ bản"
+      ]
+    },
+    {
+      "id": "M1-07",
+      "title": "Unit test nền tảng: settings và http",
+      "type": "test",
+      "area": "quality",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M1",
+      "epic": "EPIC-M1",
+      "dependencies": ["M1-02", "M1-04"],
+      "description": "Test settings thiếu env, parse đúng kiểu; test http retry/backoff, lỗi JSON, không lộ secret trong log.",
+      "acceptance": [
+        "Test settings pass",
+        "Test http pass với mock",
+        "Coverage module common >= 80%"
+      ]
+    },
+    {
+      "id": "M2-01",
+      "title": "PostgreSQL DDL và index đã sửa lỗi",
+      "type": "task",
+      "area": "postgres",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M1-02"],
+      "description": "Tạo sql/postgres/001_schema.sql và 002_indexes.sql: sic_id VARCHAR(10), đổi exchange_update_time_stamp, giữ PK/FK/UNIQUE.",
+      "acceptance": [
+        "DDL chạy sạch trên Postgres 16",
+        "sic 0100 giữ nguyên leading zero",
+        "Index cho timestamp, exchange, industry, sic"
+      ]
+    },
+    {
+      "id": "M2-02",
+      "title": "Extractor SEC-API companies và Alpha Vantage markets",
+      "type": "task",
+      "area": "extract",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 2,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M1-04"],
+      "description": "Viết extract/sec_api.py và extract/alpha_vantage.py, lưu raw JSON atomic có ingest_date, validate schema, không hardcode.",
+      "acceptance": [
+        "Lưu đúng raw path có partition ngày",
+        "Kiểm tra status/key trước khi parse",
+        "Unit test với fixture và mock HTTP"
+      ]
+    },
+    {
+      "id": "M2-03",
+      "title": "Transform reference, exchanges, companies",
+      "type": "task",
+      "area": "transform",
+      "priority": "P0",
+      "size": "L",
+      "estimate_days": 3,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-02"],
+      "description": "Tách transform/reference.py, exchanges.py, companies.py; chỉ drop theo cột bắt buộc, giữ null hợp lệ, lọc NYSE/NASDAQ/USD.",
+      "acceptance": [
+        "Company thiếu industry vẫn nạp với FK null",
+        "Regions/industries/sicindustries/exchanges đúng khóa",
+        "Unit test fixture cho từng hàm"
+      ]
+    },
+    {
+      "id": "M2-04",
+      "title": "PostgreSQL upsert loader dùng execute_values",
+      "type": "task",
+      "area": "load",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-01", "M2-03"],
+      "description": "Viết load/postgres.py với upsert theo khóa tự nhiên, execute_values, transaction và thứ tự FK.",
+      "acceptance": [
+        "Nạp đúng thứ tự regions → industries → sic → exchanges → companies",
+        "Chạy 2 lần không trùng",
+        "Rollback khi lỗi giữa chừng"
+      ]
+    },
+    {
+      "id": "M2-05",
+      "title": "Pipeline etl_to_database(run_date) và entrypoint",
+      "type": "task",
+      "area": "load",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-04"],
+      "description": "Hàm pipeline thuần nhận run_date, gọi extract → transform → load, ghi manifest; CLI trong __main__.",
+      "acceptance": [
+        "Không side-effect khi import",
+        "CLI chạy được theo ngày",
+        "Manifest ghi rows_in/out, status, run_id"
+      ]
+    },
+    {
+      "id": "M2-06",
+      "title": "Fixtures và unit test transform ETL",
+      "type": "test",
+      "area": "quality",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-03"],
+      "description": "Trích subset companies/markets vào tests/fixtures; test các nhánh null, empty, sic leading zero, delisted.",
+      "acceptance": [
+        "Fixture nhỏ, không chứa secret",
+        "Test transform pass",
+        "Không gọi API thật"
+      ]
+    },
+    {
+      "id": "M2-07",
+      "title": "Integration test ETL idempotent và FK",
+      "type": "test",
+      "area": "quality",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-05"],
+      "description": "Dùng Postgres test container hoặc compose; chạy pipeline 2 lần; assert count không đổi, FK hợp lệ, rollback đúng.",
+      "acceptance": [
+        "Count 5 bảng không đổi sau 2 lần",
+        "Không có FK orphan",
+        "Test chạy trong CI"
+      ]
+    },
+    {
+      "id": "M3-01",
+      "title": "Extractor Alpha Vantage NEWS_SENTIMENT",
+      "type": "task",
+      "area": "extract",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 2,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M1-04"],
+      "description": "Viết extract/alpha_vantage_news.py: query theo time range, phân trang/limit, dedupe url, validate feed, lưu raw Parquet/JSON.",
+      "acceptance": [
+        "Không mất tin khi vượt limit",
+        "Dedupe theo url",
+        "Mock 429/thiếu key trả lỗi rõ"
+      ]
+    },
+    {
+      "id": "M3-02",
+      "title": "Extractor Polygon OHLC theo ngày",
+      "type": "task",
+      "area": "extract",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M1-04"],
+      "description": "Viết extract/polygon.py lấy grouped daily OHLC, xử lý results rỗng, lưu raw theo date.",
+      "acceptance": [
+        "Ngày không giao dịch không tạo file rỗng",
+        "Retry khi 429/5xx",
+        "Unit test với fixture"
+      ]
+    },
+    {
+      "id": "M3-03",
+      "title": "Transform news và OHLC sang Parquet schema",
+      "type": "task",
+      "area": "transform",
+      "priority": "P0",
+      "size": "L",
+      "estimate_days": 3,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M3-01", "M3-02"],
+      "description": "Tạo transform/news.py và transform/ohlc.py: ép kiểu, parse timestamp, list authors/topics, schema tường minh.",
+      "acceptance": [
+        "Schema Parquet khớp hợp đồng",
+        "Timestamp parse đúng UTC",
+        "Test 2 tin trùng title khác url"
+      ]
+    },
+    {
+      "id": "M3-04",
+      "title": "StorageBackend LocalFS + HDFS và ghi atomic",
+      "type": "task",
+      "area": "lake",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 2,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M1-05"],
+      "description": "Interface StorageBackend; LocalFS mặc định; HDFS adapter bằng pyarrow HadoopFileSystem; ghi tmp rồi rename, manifest _SUCCESS.",
+      "acceptance": [
+        "Đổi LAKE_BACKEND không sửa pipeline",
+        "Không thấy file tmp sau khi ghi",
+        "Test local atomic write"
+      ]
+    },
+    {
+      "id": "M3-05",
+      "title": "Pipeline ELT raw → curated và sync lake",
+      "type": "task",
+      "area": "lake",
+      "priority": "P0",
+      "size": "L",
+      "estimate_days": 3,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M3-03", "M3-04"],
+      "description": "Pipeline đọc raw, transform, ghi curated Parquet theo date; sync_lake upload đủ companies/news/ohlc, bỏ comment phần companies.",
+      "acceptance": [
+        "Upload đủ 3 nhánh lên HDFS",
+        "Không chỉ upload file mới nhất",
+        "Manifest ghi partition và checksum"
+      ]
+    },
+    {
+      "id": "M3-06",
+      "title": "Extract companies snapshot có tham số ngày",
+      "type": "task",
+      "area": "lake",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M2-01"],
+      "description": "Chuyển extract_db_to_parquet.sql thành query tham số start_date/end_date; bỏ CURRENT_DATE hardcode; ghi Parquet companies.",
+      "acceptance": [
+        "Backfill được nhiều ngày",
+        "Query không phụ thuộc ngày chạy",
+        "Integration test 2 ngày"
+      ]
+    },
+    {
+      "id": "M3-07",
+      "title": "Contract test schema Parquet",
+      "type": "test",
+      "area": "quality",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M3-03"],
+      "description": "Test dtype, cột bắt buộc, nullability cho companies/news/ohlc; fail sớm trước khi load warehouse.",
+      "acceptance": [
+        "Schema test pass",
+        "Sai dtype bị phát hiện",
+        "Chạy trong CI"
+      ]
+    },
+    {
+      "id": "M4-01",
+      "title": "DuckDB DDL và index đã sửa lỗi",
+      "type": "task",
+      "area": "warehouse",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M1-02"],
+      "description": "Tạo sql/duckdb/001_ddl.sql và 002_indexes.sql: xoá trailing comma, BIGINT volume, epoch ms + timestamptz, unique khóa tự nhiên.",
+      "acceptance": [
+        "DDL chạy sạch trên DuckDB 1.x",
+        "dim_companies unique company_ticket",
+        "fact unique theo khóa tự nhiên"
+      ]
+    },
+    {
+      "id": "M4-02",
+      "title": "Script init_db có --reset tường minh",
+      "type": "task",
+      "area": "warehouse",
+      "priority": "P0",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-01"],
+      "description": "Viết scripts/init_db.py tạo schema nếu chưa có; chỉ xoá DB khi truyền --reset; không xoá mặc định.",
+      "acceptance": [
+        "Chạy mặc định không mất dữ liệu",
+        "--reset yêu cầu xác nhận",
+        "Test init 2 lần an toàn"
+      ]
+    },
+    {
+      "id": "M4-03",
+      "title": "Warehouse loader dim_companies SCD1",
+      "type": "task",
+      "area": "warehouse",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 2,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-02", "M3-05"],
+      "description": "Nạp dim_companies bằng staging + upsert theo company_ticket; cập nhật timestamp; không nhân bản khi chạy lại.",
+      "acceptance": [
+        "1 dòng/mã sau nhiều lần chạy",
+        "company_id ổn định khi update",
+        "Integration test 2 lần"
+      ]
+    },
+    {
+      "id": "M4-04",
+      "title": "Warehouse loader dim_time và fact_candles",
+      "type": "task",
+      "area": "warehouse",
+      "priority": "P0",
+      "size": "L",
+      "estimate_days": 2.5,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-03", "M3-03"],
+      "description": "Nạp dim_time theo date unique; fact_candles delete+insert theo (company_id, trade_date); parse epoch ms; volume BIGINT.",
+      "acceptance": [
+        "Chạy lại không nhân đôi candle",
+        "Volume lớn không overflow",
+        "candles_time_id đúng ngày"
+      ]
+    },
+    {
+      "id": "M4-05",
+      "title": "Warehouse loader dim_news và fact_news_*",
+      "type": "task",
+      "area": "warehouse",
+      "priority": "P0",
+      "size": "L",
+      "estimate_days": 3,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-03", "M3-03"],
+      "description": "Nạp dim_topics, dim_news theo url; fact_news_topics và fact_news_companies join theo url/new_id, không join theo title.",
+      "acceptance": [
+        "2 tin trùng title khác url map đúng",
+        "Fact unique (new_id, topic/company)",
+        "Không cartesian join"
+      ]
+    },
+    {
+      "id": "M4-06",
+      "title": "Data quality checks cho warehouse",
+      "type": "task",
+      "area": "quality",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-03", "M4-04", "M4-05"],
+      "description": "Viết common/quality.py: not-null, unique, FK, freshness, rowcount reconciliation; ghi report vào manifest.",
+      "acceptance": [
+        "Quality report pass trên fixtures",
+        "Fail rõ khi vi phạm",
+        "Có test cho từng rule"
+      ]
+    },
+    {
+      "id": "M4-07",
+      "title": "Integration test ELT idempotent",
+      "type": "test",
+      "area": "quality",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-05"],
+      "description": "Dùng DuckDB temp; chạy ELT 2 lần cùng ngày; assert count 7 bảng không đổi và rowcount khớp Parquet.",
+      "acceptance": [
+        "Chạy 2 lần count không đổi",
+        "Rowcount khớp",
+        "Test chạy trong CI"
+      ]
+    },
+    {
+      "id": "M5-01",
+      "title": "API app factory và DuckDB repository",
+      "type": "task",
+      "area": "api",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M5",
+      "epic": "EPIC-M5",
+      "dependencies": ["M4-06"],
+      "description": "Tạo api/app.py, api/repositories/duckdb_repo.py; kết nối read_only, query tham số hoá, không nối chuỗi.",
+      "acceptance": [
+        "App factory tạo app được",
+        "Repository không nối chuỗi SQL",
+        "Test kết nối DuckDB temp"
+      ]
+    },
+    {
+      "id": "M5-02",
+      "title": "7 endpoint cũ, pagination và /health",
+      "type": "task",
+      "area": "api",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M5",
+      "epic": "EPIC-M5",
+      "dependencies": ["M5-01"],
+      "description": "Giữ /dim_time, /dim_companies, /dim_topics, /dim_news, /fact_news_companies, /fact_news_topics, /fact_candles; thêm limit/offset và /health.",
+      "acceptance": [
+        "7 endpoint trả đúng JSON key",
+        "limit mặc định 500, tối đa 1000",
+        "/health trả trạng thái"
+      ]
+    },
+    {
+      "id": "M5-03",
+      "title": "Error handler chuẩn, auth tùy chọn, bind host config",
+      "type": "task",
+      "area": "api",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.75,
+      "milestone": "M5",
+      "epic": "EPIC-M5",
+      "dependencies": ["M5-02"],
+      "description": "Chuẩn hoá lỗi 400/404/500; không lộ stack; API key qua X-API-Key khi cấu hình; host/port từ env.",
+      "acceptance": [
+        "Input xấu trả 4xx",
+        "Không lộ stack/secret",
+        "API key hoạt động khi bật"
+      ]
+    },
+    {
+      "id": "M5-04",
+      "title": "Contract test API endpoints",
+      "type": "test",
+      "area": "quality",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M5",
+      "epic": "EPIC-M5",
+      "dependencies": ["M5-03"],
+      "description": "Test status, schema JSON, pagination, thiếu/sai candles_time_id, filter, và input SQL injection.",
+      "acceptance": [
+        "7 endpoint có contract test",
+        "Test 4xx pass",
+        "Test injection pass"
+      ]
+    },
+    {
+      "id": "M5-05",
+      "title": "Security review bề mặt API",
+      "type": "task",
+      "area": "security",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M5",
+      "epic": "EPIC-M5",
+      "dependencies": ["M5-03"],
+      "description": "Rà soát parameterized query, log, error, phạm vi đọc; ghi checklist bảo mật API.",
+      "acceptance": [
+        "Không có SQL nối chuỗi",
+        "Không lộ secret trong log/lỗi",
+        "Checklist bảo mật được ký"
+      ]
+    },
+    {
+      "id": "M6-01",
+      "title": "DAG etl_to_database không side-effect",
+      "type": "task",
+      "area": "orchestration",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M6",
+      "epic": "EPIC-M6",
+      "dependencies": ["M2-05"],
+      "description": "Viết DAG gọi pipeline thuần, cron lấy từ config, retry, email; không import module gây crawl/nạp.",
+      "acceptance": [
+        "DagBag import không gọi API/DB",
+        "Cron đúng config",
+        "Task dependency đúng thứ tự"
+      ]
+    },
+    {
+      "id": "M6-02",
+      "title": "DAG elt_to_warehouse và phụ thuộc ETL",
+      "type": "task",
+      "area": "orchestration",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 2,
+      "milestone": "M6",
+      "epic": "EPIC-M6",
+      "dependencies": ["M3-05", "M4-05"],
+      "description": "Viết DAG ELT dùng ExternalTaskSensor hoặc parent DAG TriggerDagRunOperator; đảm bảo ELT chờ ETL cùng logical_date.",
+      "acceptance": [
+        "Không race ETL/ELT",
+        "DagBag import sạch",
+        "Test dependency pass"
+      ]
+    },
+    {
+      "id": "M6-03",
+      "title": "Backfill script và tham số ngày",
+      "type": "task",
+      "area": "orchestration",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M6",
+      "epic": "EPIC-M6",
+      "dependencies": ["M2-05", "M3-05"],
+      "description": "Viết scripts/backfill.py nhận start/end, gọi pipeline theo ngày, bỏ qua ngày đã _SUCCESS, hỗ trợ dry-run.",
+      "acceptance": [
+        "Backfill 2 ngày chạy đúng",
+        "Không nạp lại ngày đã xong",
+        "Dry-run liệt kê ngày sẽ chạy"
+      ]
+    },
+    {
+      "id": "M6-04",
+      "title": "DAG integrity test",
+      "type": "test",
+      "area": "quality",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.75,
+      "milestone": "M6",
+      "epic": "EPIC-M6",
+      "dependencies": ["M6-02"],
+      "description": "Test DagBag load không lỗi, không side-effect, task dependency đúng, cron đúng config.",
+      "acceptance": [
+        "DagBag import 2 DAG sạch",
+        "Không gọi mạng khi import",
+        "Test chạy trong CI"
+      ]
+    },
+    {
+      "id": "M6-05",
+      "title": "Docker Compose đầy đủ postgres, api, airflow profile",
+      "type": "task",
+      "area": "infra",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M6",
+      "epic": "EPIC-M6",
+      "dependencies": ["M5-03"],
+      "description": "Viết docker-compose.yml với postgres healthcheck, api build, volume duckdb; profile airflow; hướng dẫn chạy.",
+      "acceptance": [
+        "docker compose up -d chạy postgres + api",
+        "Healthcheck pass",
+        "Không mount secret vào image"
+      ]
+    },
+    {
+      "id": "M7-01",
+      "title": "Bổ sung test đạt coverage >= 70% phần lõi",
+      "type": "test",
+      "area": "quality",
+      "priority": "P1",
+      "size": "L",
+      "estimate_days": 2,
+      "milestone": "M7",
+      "epic": "EPIC-M7",
+      "dependencies": ["M2-07", "M4-07", "M5-04"],
+      "description": "Rà coverage, bổ sung test cho transform/load/quality còn thiếu; đặt ngưỡng trong pyproject.",
+      "acceptance": [
+        "Coverage >= 70%",
+        "Không test nào flaky",
+        "Báo cáo coverage trong CI"
+      ]
+    },
+    {
+      "id": "M7-02",
+      "title": "Quality rule engine và báo cáo manifest",
+      "type": "task",
+      "area": "quality",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M7",
+      "epic": "EPIC-M7",
+      "dependencies": ["M4-06"],
+      "description": "Mở rộng quality.py với rule cấu hình YAML, mức severity, report JSON lưu manifest; tích hợp DAG.",
+      "acceptance": [
+        "Rule cấu hình được",
+        "Report ghi pass/fail từng rule",
+        "DAG fail khi rule critical vi phạm"
+      ]
+    },
+    {
+      "id": "M7-03",
+      "title": "GitHub Actions: lint, format, type, test, secret scan",
+      "type": "task",
+      "area": "ci",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M7",
+      "epic": "EPIC-M7",
+      "dependencies": ["M1-06"],
+      "description": "Tạo workflow CI chạy ruff, black --check, mypy, pytest coverage, gitleaks, postgres service cho integration.",
+      "acceptance": [
+        "CI xanh trên PR mẫu",
+        "Secret scan chặn token",
+        "Integration test chạy với postgres service"
+      ]
+    },
+    {
+      "id": "M7-04",
+      "title": "Pre-commit và Dependabot",
+      "type": "task",
+      "area": "ci",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M7",
+      "epic": "EPIC-M7",
+      "dependencies": ["M7-03"],
+      "description": "Cấu hình pre-commit hook và Dependabot cho pip và GitHub Actions.",
+      "acceptance": [
+        "pre-commit chặn file lỗi",
+        "Dependabot tạo PR cập nhật",
+        "Không ảnh hưởng CI"
+      ]
+    },
+    {
+      "id": "M7-05",
+      "title": "E2E test fixtures xuyên pipeline",
+      "type": "test",
+      "area": "quality",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 2,
+      "milestone": "M7",
+      "epic": "EPIC-M7",
+      "dependencies": ["M6-05"],
+      "description": "Test từ fixtures API → Postgres → Parquet → DuckDB → API; assert số dòng và response mẫu.",
+      "acceptance": [
+        "E2E pass trên máy sạch",
+        "Không gọi API thật",
+        "Thời gian chạy < 5 phút"
+      ]
+    },
+    {
+      "id": "M8-01",
+      "title": "README kỹ thuật đầy đủ",
+      "type": "docs",
+      "area": "docs",
+      "priority": "P2",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M8",
+      "epic": "EPIC-M8",
+      "dependencies": ["M7-05"],
+      "description": "Viết README: kiến trúc, yêu cầu, setup, chạy ETL/ELT, API, test, troubleshooting, cấu trúc thư mục.",
+      "acceptance": [
+        "Người mới làm theo README chạy được",
+        "Có sơ đồ luồng dữ liệu",
+        "Có ví dụ lệnh cho từng bước"
+      ]
+    },
+    {
+      "id": "M8-02",
+      "title": "Data dictionary 12 bảng",
+      "type": "docs",
+      "area": "docs",
+      "priority": "P2",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M8",
+      "epic": "EPIC-M8",
+      "dependencies": ["M4-06"],
+      "description": "Tài liệu cột, kiểu, khóa, nguồn, quy tắc cho 5 bảng Postgres và 7 bảng DuckDB.",
+      "acceptance": [
+        "Đủ 12 bảng",
+        "Có mapping nguồn → đích",
+        "Có ghi chú thay đổi so với bản gốc"
+      ]
+    },
+    {
+      "id": "M8-03",
+      "title": "Runbook vận hành và xử lý sự cố",
+      "type": "docs",
+      "area": "docs",
+      "priority": "P2",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M8",
+      "epic": "EPIC-M8",
+      "dependencies": ["M8-01"],
+      "description": "Runbook chạy lại, backfill, rotate key, lỗi 429, DuckDB lock, FK order, rollback.",
+      "acceptance": [
+        "Có checklist từng sự cố",
+        "Có lệnh copy-paste",
+        "Có escalation/liên hệ"
+      ]
+    },
+    {
+      "id": "M8-04",
+      "title": "Cập nhật notebook dùng config, bỏ hardcode path",
+      "type": "docs",
+      "area": "docs",
+      "priority": "P3",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M8",
+      "epic": "EPIC-M8",
+      "dependencies": ["M5-02"],
+      "description": "Chuyển notebook sang đọc settings/DuckDB path; thêm biểu đồ phân tích companies/candles/news.",
+      "acceptance": [
+        "Notebook chạy trên máy khác",
+        "Không hardcode /home/anhcu",
+        "Có ít nhất 3 biểu đồ"
+      ]
+    },
+    {
+      "id": "M8-05",
+      "title": "Dockerfile API và hướng dẫn đóng gói",
+      "type": "task",
+      "area": "infra",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.75,
+      "milestone": "M8",
+      "epic": "EPIC-M8",
+      "dependencies": ["M6-05"],
+      "description": "Dockerfile multi-stage cho API, image size hợp lý, non-root, healthcheck; cập nhật compose.",
+      "acceptance": [
+        "Image build được",
+        "Container chạy non-root",
+        "Healthcheck pass"
+      ]
+    },
+    {
+      "id": "M9-01",
+      "title": "Script parity check legacy vs bản mới",
+      "type": "task",
+      "area": "quality",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M9",
+      "epic": "EPIC-M9",
+      "dependencies": ["M8-01"],
+      "description": "So sánh count, tập khóa, giá trị mẫu giữa datasource/datawarehouse cũ và mới; xuất báo cáo diff.",
+      "acceptance": [
+        "Báo cáo pass/fail từng bảng",
+        "Diff ghi rõ nguyên nhân",
+        "Chạy được trên data mẫu"
+      ]
+    },
+    {
+      "id": "M9-02",
+      "title": "Chạy song song và đối chiếu API",
+      "type": "test",
+      "area": "quality",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M9",
+      "epic": "EPIC-M9",
+      "dependencies": ["M9-01", "M5-04"],
+      "description": "Chạy legacy và mới 1-2 chu kỳ; so sánh response 7 endpoint trên cùng tham số.",
+      "acceptance": [
+        "7 endpoint khớp key/giá trị mẫu",
+        "Sai khác được ghi nhận",
+        "Có quyết định go/no-go"
+      ]
+    },
+    {
+      "id": "M9-03",
+      "title": "Backfill lịch sử 11/06-01/07/2024",
+      "type": "task",
+      "area": "orchestration",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1.5,
+      "milestone": "M9",
+      "epic": "EPIC-M9",
+      "dependencies": ["M6-03"],
+      "description": "Chạy backfill toàn bộ dữ liệu mẫu vào môi trường mới; kiểm tra quality và manifest.",
+      "acceptance": [
+        "Đủ 21 ngày news, 20 ngày OHLC, 6 ngày companies",
+        "Quality pass",
+        "Manifest đầy đủ"
+      ]
+    },
+    {
+      "id": "M9-04",
+      "title": "Chuyển Power BI sang API mới",
+      "type": "task",
+      "area": "api",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M9",
+      "epic": "EPIC-M9",
+      "dependencies": ["M9-02"],
+      "description": "Đổi endpoint Power BI sang API mới, xác nhận 7 nguồn dữ liệu và refresh thành công.",
+      "acceptance": [
+        "Power BI refresh thành công",
+        "Không đổi JSON key",
+        "Có ảnh chụp/ghi chú xác nhận"
+      ]
+    },
+    {
+      "id": "M9-05",
+      "title": "Tắt DAG legacy, archive và changelog",
+      "type": "task",
+      "area": "orchestration",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M9",
+      "epic": "EPIC-M9",
+      "dependencies": ["M9-04"],
+      "description": "Pause DAG cũ, archive etl-app, ghi CHANGELOG và hướng dẫn rollback.",
+      "acceptance": [
+        "DAG cũ paused",
+        "Legacy archive có tag",
+        "CHANGELOG đầy đủ"
+      ]
+    },
+    {
+      "id": "M9-06",
+      "title": "Tùy chọn: SCD2 lịch sử dim_companies",
+      "type": "task",
+      "area": "warehouse",
+      "priority": "P3",
+      "size": "L",
+      "estimate_days": 3,
+      "milestone": "M9",
+      "epic": "EPIC-M9",
+      "dependencies": ["M4-03"],
+      "description": "Nếu cần lịch sử, thêm dim_companies_history với valid_from/valid_to/is_current; không đổi fact v1.",
+      "acceptance": [
+        "Lịch sử thay đổi được lưu",
+        "Fact v1 không bị ảnh hưởng",
+        "Có test SCD2"
+      ]
+    },
+    {
+      "id": "BUG-01",
+      "title": "Lộ API key và mật khẩu DB trong source",
+      "type": "bug",
+      "area": "security",
+      "priority": "P0",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M0",
+      "epic": "EPIC-M0",
+      "dependencies": ["M0-01"],
+      "description": "Bằng chứng: crawl_companies.py:7, crawl_markets.py:8, crawl_news.py:25, crawl_ohlcs.py:9, load_json_to_db_*.py:45-50, load_db_to_parquet.py:28-34. Token/mật khẩu nằm thẳng trong mã.",
+      "acceptance": [
+        "Toàn bộ secret cũ đã rotate",
+        "Không còn secret trong mã hoặc git history mới",
+        "Secret scan CI pass"
+      ]
+    },
+    {
+      "id": "BUG-02",
+      "title": "Hardcode đường dẫn tuyệt đối /home/anhcu trong mọi script",
+      "type": "bug",
+      "area": "foundation",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M0",
+      "epic": "EPIC-M0",
+      "dependencies": ["M1-02"],
+      "description": "Bằng chứng: toàn bộ extract/transform/load/DAG dùng /home/anhcu/Final_ETL_App/... nên không chạy được ở máy khác.",
+      "acceptance": [
+        "Không còn chuỗi /home/anhcu trong mã",
+        "Path lấy từ settings/pipeline.yaml",
+        "Test chạy trong temp dir"
+      ]
+    },
+    {
+      "id": "BUG-03",
+      "title": "Module tự chạy khi import gây side-effect cho Airflow",
+      "type": "bug",
+      "area": "orchestration",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-05"],
+      "description": "Bằng chứng: crawl_news.py:73, crawl_ohlcs.py:42, load_api_to_parquet.py:70, transform_to_datawarehouse_1/2/3.py gọi hàm ở cuối file. Airflow import DAG sẽ crawl/nạp ngay.",
+      "acceptance": [
+        "Không còn lệnh gọi hàm ở module scope",
+        "DagBag import không gọi API/DB",
+        "Có test side-effect"
+      ]
+    },
+    {
+      "id": "BUG-04",
+      "title": "Datawarehouse.sql lỗi cú pháp do dấu phẩy thừa",
+      "type": "bug",
+      "area": "warehouse",
+      "priority": "P0",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-01"],
+      "description": "Bằng chứng: Datawarehouse.sql:35-36, bảng dim_companies có dấu phẩy trước ); nên CREATE TABLE fail.",
+      "acceptance": [
+        "DDL chạy sạch trên DuckDB",
+        "Có test tạo schema từ file SQL",
+        "Không còn trailing comma"
+      ]
+    },
+    {
+      "id": "BUG-05",
+      "title": "Pipeline companies bị đứt: HDFS upload bị comment",
+      "type": "bug",
+      "area": "lake",
+      "priority": "P0",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M3-05"],
+      "description": "Bằng chứng: load_parquet_to_hdfs.sh:7-22 comment phần companies; transform_to_datawarehouse_1 đọc /user/anhcu/datalake/companies nhưng không có file được upload.",
+      "acceptance": [
+        "Upload đủ companies/news/ohlc",
+        "E2E assert dim_companies > 0",
+        "Không còn block comment chết"
+      ]
+    },
+    {
+      "id": "BUG-06",
+      "title": "dim_companies nhân bản mỗi lần chạy",
+      "type": "bug",
+      "area": "warehouse",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-03"],
+      "description": "Bằng chứng: transform_to_datawarehouse_1.py:54-82 INSERT thẳng, không upsert/unique; notebook phải row_number để lấy bản mới nhất.",
+      "acceptance": [
+        "1 dòng/mã sau nhiều lần chạy",
+        "Count không đổi khi chạy lại",
+        "Notebook không cần dedupe thủ công"
+      ]
+    },
+    {
+      "id": "BUG-07",
+      "title": "Fact news join theo title gây sai/cartesian",
+      "type": "bug",
+      "area": "warehouse",
+      "priority": "P0",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-05"],
+      "description": "Bằng chứng: transform_to_datawarehouse_3.py:148-150,183-184 join dim_news qua new_title; hai tin trùng title khác url sẽ map sai new_id.",
+      "acceptance": [
+        "Join theo new_url/new_id",
+        "Test 2 tin trùng title khác url pass",
+        "Không cartesian"
+      ]
+    },
+    {
+      "id": "BUG-08",
+      "title": "Chỉ xử lý file mới nhất, mất dữ liệu ngày fail",
+      "type": "bug",
+      "area": "load",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-05"],
+      "description": "Bằng chứng: get_latest_file_in_directory dùng ở mọi load/transform; nếu một ngày fail, hôm sau chỉ nạp file mới nhất và mất ngày fail.",
+      "acceptance": [
+        "Xử lý mọi file chưa có _SUCCESS",
+        "Backfill được ngày cũ",
+        "Test 2 file đều được nạp"
+      ]
+    },
+    {
+      "id": "BUG-09",
+      "title": "Logic crawl_news chia khung giờ dễ mất/trùng tin",
+      "type": "bug",
+      "area": "extract",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M3-01"],
+      "description": "Bằng chứng: crawl_news.py:46-53 với limit 1000 và điều kiện total == 1000/time_zone == 1 có thể bỏ sót hoặc trùng tin.",
+      "acceptance": [
+        "Phân trang đúng",
+        "Dedupe theo url",
+        "Test các nhánh total"
+      ]
+    },
+    {
+      "id": "BUG-10",
+      "title": "Crawler không kiểm tra HTTP status/JSON key",
+      "type": "bug",
+      "area": "foundation",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M1",
+      "epic": "EPIC-M1",
+      "dependencies": ["M1-04"],
+      "description": "Bằng chứng: crawl_markets.py:12-13, crawl_news.py:38-41, crawl_ohlcs.py:19-23 không check status, truy cập key trực tiếp gây KeyError khó hiểu.",
+      "acceptance": [
+        "HTTP client retry 429/5xx",
+        "Validate JSON trước khi parse",
+        "Test mock lỗi pass"
+      ]
+    },
+    {
+      "id": "BUG-11",
+      "title": "sic_id INT làm mất leading zero và UNIQUE sai",
+      "type": "bug",
+      "area": "postgres",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-01"],
+      "description": "Bằng chứng: Datasource.sql:22,26,43 và transform_to_database_3.py:82 dùng INT cho sic; mã SIC có thể có số 0 đầu; UNIQUE đặt trên (industry,sector) thay vì sic_id.",
+      "acceptance": [
+        "sic_id VARCHAR(10)",
+        "Fixture 0100 giữ nguyên",
+        "UNIQUE/PK đúng"
+      ]
+    },
+    {
+      "id": "BUG-12",
+      "title": "Cột timestamp trong exchanges đặt sai tên",
+      "type": "bug",
+      "area": "postgres",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-01"],
+      "description": "Bằng chứng: Datasource.sql:33 dùng company_update_time_stamp trong bảng exchanges, gây nhầm lẫn.",
+      "acceptance": [
+        "Đổi thành exchange_update_time_stamp",
+        "Có migration note",
+        "DDL test pass"
+      ]
+    },
+    {
+      "id": "BUG-13",
+      "title": "Race giữa DAG ETL 00:01 và ELT 01:01",
+      "type": "bug",
+      "area": "orchestration",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M6",
+      "epic": "EPIC-M6",
+      "dependencies": ["M6-02"],
+      "description": "Bằng chứng: etl_to_db.py:37 và elt_to_dw.py:40 không có sensor/dependency; ELT có thể đọc DB khi ETL chưa xong.",
+      "acceptance": [
+        "ELT chờ ETL cùng logical_date",
+        "Test dependency pass",
+        "Backfill không race"
+      ]
+    },
+    {
+      "id": "BUG-14",
+      "title": "Load JSON insert từng dòng, chậm",
+      "type": "bug",
+      "area": "load",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-04"],
+      "description": "Bằng chứng: load_json_to_db_*.py:53-55 lặp cur.execute cho từng record; 28k companies sẽ rất chậm.",
+      "acceptance": [
+        "Dùng execute_values/COPY",
+        "Benchmark cải thiện rõ",
+        "Không đổi hành vi upsert"
+      ]
+    },
+    {
+      "id": "BUG-15",
+      "title": "new_authors VARCHAR[] dễ lỗi qua Arrow",
+      "type": "bug",
+      "area": "warehouse",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-05"],
+      "description": "Bằng chứng: Datawarehouse.sql:51 dùng VARCHAR[]; pandas → Arrow → DuckDB với list dễ lỗi/không nhất quán.",
+      "acceptance": [
+        "Chọn TEXT JSON hoặc list native",
+        "Contract test authors pass",
+        "Không lỗi khi authors rỗng"
+      ]
+    },
+    {
+      "id": "BUG-16",
+      "title": "dim_time quarter VARCHAR và thứ/tháng tiếng Anh",
+      "type": "bug",
+      "area": "warehouse",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-04"],
+      "description": "Bằng chứng: Datawarehouse.sql:12-17 quarter VARCHAR(10), day_of_week/month dùng %A/%B tiếng Anh.",
+      "acceptance": [
+        "quarter INTEGER",
+        "Quy ước locale rõ",
+        "Test dim_time pass"
+      ]
+    },
+    {
+      "id": "BUG-17",
+      "title": "Hàm is_parquet_file_empty đảo nghĩa",
+      "type": "bug",
+      "area": "warehouse",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-04"],
+      "description": "Bằng chứng: transform_to_datawarehouse_2.py:32-46 trả True khi file size > threshold, tên hàm ngược nghĩa.",
+      "acceptance": [
+        "Đổi tên is_nonempty hoặc sửa return",
+        "Unit test 2 chiều",
+        "Không bỏ qua file hợp lệ"
+      ]
+    },
+    {
+      "id": "BUG-18",
+      "title": "fact_candles dùng INTEGER volume và CHAR(15) epoch",
+      "type": "bug",
+      "area": "warehouse",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-04"],
+      "description": "Bằng chứng: Datawarehouse.sql:64,70 volume INTEGER dễ overflow; candle_time_stamp CHAR(15) chứa epoch ms.",
+      "acceptance": [
+        "volume BIGINT",
+        "epoch_ms BIGINT + timestamptz",
+        "Fixture volume > 2^31 pass"
+      ]
+    },
+    {
+      "id": "BUG-19",
+      "title": "API thiếu pagination, health, auth; bind 0.0.0.0",
+      "type": "bug",
+      "area": "api",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M5",
+      "epic": "EPIC-M5",
+      "dependencies": ["M5-03"],
+      "description": "Bằng chứng: api_to_dw.py:181 bind 0.0.0.0; không phân trang, không /health, không auth, trả toàn bảng.",
+      "acceptance": [
+        "Có limit/offset và /health",
+        "Bind host từ env",
+        "Auth tùy chọn hoạt động"
+      ]
+    },
+    {
+      "id": "BUG-20",
+      "title": "KeyError khi API thiếu feed/markets",
+      "type": "bug",
+      "area": "extract",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M3-01"],
+      "description": "Bằng chứng: crawl_news.py:41 dùng [feed], crawl_markets.py:13 dùng [markets]; khi rate limit/lỗi sẽ KeyError.",
+      "acceptance": [
+        "Validate key trước khi dùng",
+        "Lỗi có message rõ",
+        "Test mock thiếu key"
+      ]
+    },
+    {
+      "id": "BUG-21",
+      "title": "dropna() loại oan công ty thiếu industry/currency",
+      "type": "bug",
+      "area": "transform",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-03"],
+      "description": "Bằng chứng: transform_to_database_1.py:46 dropna() toàn bộ DataFrame; công ty thiếu industry hợp lệ bị mất.",
+      "acceptance": [
+        "Chỉ drop theo cột bắt buộc",
+        "Company thiếu industry vẫn nạp",
+        "Test fixture null industry"
+      ]
+    },
+    {
+      "id": "BUG-22",
+      "title": "Transform exchanges phụ thuộc ngầm vào DB đã có regions",
+      "type": "bug",
+      "area": "transform",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M2",
+      "epic": "EPIC-M2",
+      "dependencies": ["M2-03"],
+      "description": "Bằng chứng: transform_to_database_2.py:93-105 đọc bảng regions từ Postgres; nếu chạy độc lập sẽ fail hoặc map sai.",
+      "acceptance": [
+        "Đọc regions từ cùng payload hoặc đảm bảo order rõ",
+        "Test chạy độc lập",
+        "Không phụ thuộc trạng thái DB ngầm"
+      ]
+    },
+    {
+      "id": "BUG-23",
+      "title": "HDFS sync chỉ upload file mới nhất bằng ls -t",
+      "type": "bug",
+      "area": "lake",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M3-04"],
+      "description": "Bằng chứng: load_parquet_to_hdfs.sh:29 dùng ls -t | head -1; không atomic, không partition, bỏ sót file.",
+      "acceptance": [
+        "Sync theo partition",
+        "Ghi tmp rồi rename",
+        "Test 2 partition"
+      ]
+    },
+    {
+      "id": "BUG-24",
+      "title": "config_dw.py xoá DuckDB mỗi lần chạy",
+      "type": "bug",
+      "area": "warehouse",
+      "priority": "P1",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M4",
+      "epic": "EPIC-M4",
+      "dependencies": ["M4-02"],
+      "description": "Bằng chứng: config_dw.py:8-9 os.remove(database_path) vô điều kiện, chạy lại sẽ mất toàn bộ warehouse.",
+      "acceptance": [
+        "Chỉ xoá khi --reset",
+        "Mặc định CREATE IF NOT EXISTS",
+        "Test không mất dữ liệu"
+      ]
+    },
+    {
+      "id": "BUG-25",
+      "title": "Thiếu requirements/lockfile/Docker/CI",
+      "type": "bug",
+      "area": "ci",
+      "priority": "P1",
+      "size": "M",
+      "estimate_days": 1,
+      "milestone": "M1",
+      "epic": "EPIC-M1",
+      "dependencies": ["M1-01", "M1-06"],
+      "description": "Bằng chứng: repo không có pyproject/requirements, Dockerfile, docker-compose hay GitHub Actions; không tái lập được.",
+      "acceptance": [
+        "Có pyproject + lockfile",
+        "Có Docker Compose và CI",
+        "README setup chạy được"
+      ]
+    },
+    {
+      "id": "BUG-26",
+      "title": "Repo chứa pycache, duckdb và 270MB data",
+      "type": "bug",
+      "area": "foundation",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.25,
+      "milestone": "M0",
+      "epic": "EPIC-M0",
+      "dependencies": ["M0-03"],
+      "description": "Bằng chứng: __pycache__, *.pyc, datawarehouse.duckdb, backend/data và elt/data chiếm ~270MB trong repo.",
+      "acceptance": [
+        ".gitignore chặn file sinh tự động",
+        "Chỉ giữ fixture subset",
+        "Repo size giảm rõ"
+      ]
+    },
+    {
+      "id": "BUG-27",
+      "title": "Notebook hardcode đường dẫn DuckDB",
+      "type": "bug",
+      "area": "docs",
+      "priority": "P3",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M8",
+      "epic": "EPIC-M8",
+      "dependencies": ["M8-04"],
+      "description": "Bằng chứng: notebook/analyse.ipynb dùng /home/anhcu/Final_ETL_App/etl-app/datawarehouse.duckdb.",
+      "acceptance": [
+        "Đọc path từ settings/env",
+        "Chạy được trên máy khác",
+        "Không hardcode /home/anhcu"
+      ]
+    },
+    {
+      "id": "BUG-28",
+      "title": "Query extract companies hardcode CURRENT_DATE",
+      "type": "bug",
+      "area": "lake",
+      "priority": "P2",
+      "size": "S",
+      "estimate_days": 0.5,
+      "milestone": "M3",
+      "epic": "EPIC-M3",
+      "dependencies": ["M3-06"],
+      "description": "Bằng chứng: extract_db_to_parquet.sql:26-28 lọc theo CURRENT_DATE nên không backfill được ngày cũ.",
+      "acceptance": [
+        "Query nhận start_date/end_date",
+        "Backfill 2 ngày pass",
+        "Không phụ thuộc ngày chạy"
+      ]
+    }
+  ]
+}
