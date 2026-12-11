@@ -9,7 +9,7 @@ Pipeline dữ liệu chứng khoán end-to-end: ETL từ nguồn API → Postgre
 | Tài liệu | Nội dung |
 |---|---|
 | [`docs/plan/rebuild-upgrade-fix-plan.vi.md`](docs/plan/rebuild-upgrade-fix-plan.vi.md) | Kế hoạch tái tạo – nâng cấp – sửa lỗi đầy đủ (kiểm kê, 28 lỗi, kiến trúc đích, lộ trình M0–M9, test, CI, cutover) |
-| [`docs/plan/github-issues-backlog.vi.md`](docs/plan/github-issues-backlog.vi.md) | Backlog 97 ticket (10 epic, 45 task, 28 bug, 10 test, 4 docs), label, milestone, critical path |
+| [`docs/plan/github-issues-backlog.vi.md`](docs/plan/github-issues-backlog.vi.md) | Backlog 97 ticket thiết kế (10 epic, 45 task, 28 bug, 10 test, 4 docs); **94 ticket đã tạo trên GitHub**, 3 ticket P3 tùy chọn chưa tạo |
 | [`docs/plan/github-issues-backlog.json`](docs/plan/github-issues-backlog.json) | Nguồn dữ liệu chuẩn của backlog (importable) |
 | [`scripts/github-issues-import.py`](scripts/github-issues-import.py) | Script import backlog lên GitHub Issues qua `gh` CLI (idempotent) |
 

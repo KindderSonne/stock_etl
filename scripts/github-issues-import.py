@@ -22,18 +22,33 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 DEFAULT_FILE = Path(__file__).with_name("github-issues-backlog.json")
 
+TRANSIENT_MARKERS = ("timeout", "dial tcp", "connection reset", "EOF", "502", "503", "504")
 
-def run(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess:
-    proc = subprocess.run(cmd, text=True, capture_output=True)
-    if check and proc.returncode != 0:
+
+def run(cmd: list[str], check: bool = True, retries: int = 3) -> subprocess.CompletedProcess:
+    last: subprocess.CompletedProcess | None = None
+    for attempt in range(1, retries + 1):
+        proc = subprocess.run(cmd, text=True, capture_output=True)
+        if proc.returncode == 0:
+            return proc
+        last = proc
+        stderr = (proc.stderr or "").lower()
+        if not any(marker in stderr for marker in TRANSIENT_MARKERS) or attempt == retries:
+            break
+        wait = 2 * attempt
+        print(f"    ! lỗi tạm thời, thử lại sau {wait}s ({attempt}/{retries})")
+        time.sleep(wait)
+    assert last is not None
+    if check:
         raise RuntimeError(
-            f"Lệnh thất bại: {' '.join(cmd)}\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+            f"Lệnh thất bại: {' '.join(cmd)}\nSTDOUT:\n{last.stdout}\nSTDERR:\n{last.stderr}"
         )
-    return proc
+    return last
 
 
 def gh_json(args: list[str]) -> object:
@@ -226,6 +241,7 @@ def main() -> int:
 
     print("\n[3/3] Issues")
     created = skipped = 0
+    failures: list[str] = []
     existing: set[str] = set()
     if apply:
         print("  Đang lấy danh sách issue hiện có...")
@@ -237,13 +253,19 @@ def main() -> int:
             print(f"  = tồn tại: [{issue['id']}]")
             skipped += 1
             continue
-        create_issue(repo, issue, apply)
-        created += 1
+        try:
+            create_issue(repo, issue, apply)
+            created += 1
+        except RuntimeError as exc:
+            failures.append(issue["id"])
+            print(f"  ! lỗi tạo [{issue['id']}]: {str(exc).splitlines()[0]}")
 
-    print(f"\nXong: tạo mới {created}, bỏ qua {skipped}.")
+    print(f"\nXong: tạo mới {created}, bỏ qua {skipped}, lỗi {len(failures)}.")
+    if failures:
+        print("Issue lỗi (chạy lại script để tạo tiếp): " + ", ".join(failures))
     if not apply:
         print("Đây là dry-run. Thêm --apply để tạo thật.")
-    return 0
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
